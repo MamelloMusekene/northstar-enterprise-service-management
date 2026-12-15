@@ -1,0 +1,14 @@
+services:
+  northstar:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      DB_PATH: /var/data/northstar.db
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the .env file before starting}
+    volumes:
+      - northstar-data:/var/data
+    restart: unless-stopped
+volumes:
+  northstar-data:
